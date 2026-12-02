@@ -2,3 +2,63 @@
   Afegeix aquí els estils que necessitis per presentar els resultats dels
   exercicis. Els estils generals de la interfície es mantenen a style.css.
 */
+
+/* Títol de cada resultat */
+.resultat-titol {
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-vora);
+  font-size: 1.15rem;
+  color: var(--color-primari-fosc);
+}
+
+/* Xifra destacada: número gran amb descripció */
+.xifra {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.4rem;
+  border-left: 6px solid var(--color-primari);
+  border-radius: var(--radi);
+  background: var(--color-superficie);
+  box-shadow: var(--ombra);
+}
+
+.xifra strong {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--color-primari);
+}
+
+.xifra span {
+  color: var(--color-text-secundari);
+}
+
+/* Llista de dies de la setmana */
+.llista-dies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.llista-dies li {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--color-vora);
+}
+
+/* Dia amb més accidents ressaltat */
+.llista-dies li.destacat {
+  font-weight: 700;
+  color: var(--color-primari-fosc);
+  background: var(--color-superficie);
+}
+
+/* Avís quan encara no hi ha dades carregades */
+.avis {
+  padding: 0.8rem 1rem;
+  border: 1px solid #f3c98b;
+  border-radius: var(--radi);
+  background: #fff4e5;
+  color: #8a4b00;
+}
