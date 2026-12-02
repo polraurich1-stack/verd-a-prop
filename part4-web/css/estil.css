@@ -1,0 +1,237 @@
+/* Part 4 · Verd a prop · Estils propis */
+
+:root {
+  --verd: #2f6b47;
+  --verd-fosc: #1d4a31;
+  --verd-clar: #e6f2ea;
+  --taronja: #c8602a;
+  --text: #1d2a22;
+  --text-suau: #56625b;
+  --radi: 0.9rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fbfdfb;
+}
+
+a {
+  color: var(--verd);
+}
+
+.contenidor {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Capçalera i menú ---------- */
+.capcalera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--verd-fosc);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+}
+
+#menu ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#menu a {
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  color: #dcefe3;
+  text-decoration: none;
+}
+
+#menu a:hover,
+#menu a:focus-visible,
+#menu a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--taronja);
+}
+
+.menu-boto {
+  display: none;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid #fff;
+  border-radius: 0.5rem;
+  background: none;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- Portada ---------- */
+.heroi {
+  padding: 5rem 0 4.5rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(143, 209, 158, 0.55), transparent 55%),
+    linear-gradient(125deg, var(--verd-fosc), var(--verd));
+}
+
+.heroi .etiqueta {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bfe5c9;
+}
+
+.heroi h1 {
+  max-width: 16ch;
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.entradeta {
+  max-width: 55ch;
+  font-size: 1.15rem;
+}
+
+.boto {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--taronja);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Seccions ---------- */
+.seccio {
+  padding: 3rem 0;
+}
+
+h1,
+h2 {
+  color: var(--verd-fosc);
+}
+
+.graella {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.targeta {
+  padding: 1.4rem;
+  border: 1px solid #d9e7de;
+  border-top: 4px solid var(--verd);
+  border-radius: var(--radi);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(29, 74, 49, 0.07);
+}
+
+.targeta h3 {
+  margin-top: 0;
+}
+
+.passos {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.4rem;
+  font-size: 1.05rem;
+}
+
+.passos li::marker {
+  font-weight: 800;
+  color: var(--taronja);
+}
+
+.pendent {
+  padding: 1rem 1.2rem;
+  border-left: 5px solid var(--taronja);
+  border-radius: 0.5rem;
+  background: #fdf1e9;
+}
+
+/* ---------- Peu ---------- */
+.peu {
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+  color: #cfe3d6;
+  background: var(--verd-fosc);
+}
+
+.peu a {
+  color: #fff;
+}
+
+.peu p {
+  margin: 0.2rem 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .graella {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .menu-boto {
+    display: block;
+  }
+
+  #menu {
+    display: none;
+    width: 100%;
+  }
+
+  #menu.obert {
+    display: block;
+  }
+
+  #menu ul {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .heroi {
+    padding: 3rem 0;
+  }
+}
