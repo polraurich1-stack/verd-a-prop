@@ -1,0 +1,187 @@
+/* Part 1 · Estils del formulari (paleta de Verd a prop) */
+
+:root {
+  --verd: #2f6b47;
+  --verd-fosc: #1d4a31;
+  --verd-clar: #e6f2ea;
+  --taronja: #c8602a;
+  --vermell: #b3261e;
+  --text: #1d2a22;
+  --gris: #5b6660;
+  --vora: #c9d6cd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #f3f8f4, #d9ebdf);
+}
+
+/* 1. Targeta central que conté el formulari */
+.targeta {
+  width: 100%;
+  max-width: 34rem;
+  padding: 2rem;
+  border-top: 6px solid var(--taronja);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(29, 74, 49, 0.15);
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verd);
+}
+
+h1 {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1.6rem;
+  color: var(--verd-fosc);
+}
+
+.ajuda,
+.pista {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.camp {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+/* 2. Camps de text i selector amb el mateix aspecte */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+  border: 2px solid var(--vora);
+  border-radius: 0.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 3. Focus visible i accessible */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--verd);
+  box-shadow: 0 0 0 3px rgba(47, 107, 71, 0.25);
+}
+
+/* 4. Estat visual segons la validació */
+.invalid {
+  border-color: var(--vermell) !important;
+  background-color: #fff5f4;
+}
+
+.valid {
+  border-color: var(--verd) !important;
+}
+
+/* 5. Missatges d'error clars sota cada camp */
+.missatge {
+  min-height: 1.1em;
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  color: var(--vermell);
+}
+
+.pista {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+}
+
+.amb-boto {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mostra {
+  flex-shrink: 0;
+  padding: 0 0.9rem;
+  border: 2px solid var(--vora);
+  border-radius: 0.5rem;
+  background: var(--verd-clar);
+  cursor: pointer;
+}
+
+.camp-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 0.5rem;
+}
+
+.camp-check label {
+  margin: 0;
+  font-weight: 500;
+}
+
+.camp-check .missatge {
+  grid-column: 1 / -1;
+}
+
+.camp-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--verd);
+}
+
+.botons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.botons button {
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.primari {
+  border: none;
+  background: var(--verd);
+  color: #fff;
+}
+
+.primari:hover {
+  background: var(--verd-fosc);
+}
+
+.secundari {
+  border: 2px solid var(--verd);
+  background: #fff;
+  color: var(--verd);
+}
+
+.resum {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-left: 5px solid var(--verd);
+  border-radius: 0.5rem;
+  background: var(--verd-clar);
+}
