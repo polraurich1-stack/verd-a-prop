@@ -1,0 +1,11 @@
+# Dades pesants: el CSV d'accidents no es publica
+*.csv
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.claude/

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>Lliurament 1 · Verd a prop</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2.2cm 2.5cm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d2a22; margin: 0; }
+  .etiqueta { font-size: 9pt; font-weight: 700; letter-spacing: .06em; color: #2f6b47; margin: 0; }
+  h1 { font-size: 26pt; margin: 6px 0 4px; }
+  .sub { color: #5b6660; font-size: 10.5pt; margin: 0 0 12px; }
+  .linia { height: 3px; background: #2f6b47; margin-bottom: 8px; }
+  h2 { font-size: 13pt; color: #2f6b47; margin: 20px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+  th { background: #2f6b47; color: #fff; text-align: left; padding: 8px 12px; }
+  td { padding: 8px 12px; border-bottom: 1px solid #d5e3da; }
+  tr:nth-child(odd) td { background: #f1f7f3; }
+  th:last-child, td:last-child { width: 30%; }
+  .titol-proj { font-size: 18pt; font-weight: 700; margin: 0; }
+  p.cos { font-size: 11pt; line-height: 1.55; text-align: justify; margin: 0 0 8px; }
+  ul.cos { font-size: 11pt; line-height: 1.5; margin: 0; padding-left: 1.2em; }
+  ul.cos li { margin-bottom: 5px; }
+  h2 { break-after: avoid; }
+  li { break-inside: avoid; }
+  footer { margin-top: 16px; break-before: avoid; border-top: 1px solid #d5e3da;
+           padding-top: 6px; font-size: 8.5pt; color: #5b6660; }
+</style>
+</head>
+<body>
+  <p class="etiqueta">PAI · PROJECTE FINAL 2026–2027 · LLIURAMENT 1</p>
+  <h1>Proposta de temàtica</h1>
+  <p class="sub">Programació d'Aplicacions a Internet (PAI) · Universitat Autònoma de Barcelona</p>
+  <div class="linia"></div>
+
+  <h2>Integrants de l'equip</h2>
+  <table>
+    <tr><th>Nom i cognoms</th><th>NIU</th></tr>
+    <tr><td>Pol Raurich Barba</td><td>1795396</td></tr>
+    <tr><td>Hector Villanueva Azuara</td><td>1790820</td></tr>
+  </table>
+
+  <h2>Títol provisional</h2>
+  <p class="titol-proj">Verd a prop</p>
+
+  <h2>Descripció de la temàtica</h2>
+  <p class="cos"><i>Verd a prop</i> és una guia dels espais verds i els refugis climàtics de Barcelona, pensada perquè la ciutadania trobi el més proper a casa seva. La versió feta a mà inclourà un mapa interactiu amb dades obertes de l'Ajuntament, on es podrà buscar per ubicació i filtrar per tipus d'espai, horari o accessibilitat. També tindrà un mode «onada de calor», que mostrarà els refugis oberts més propers. La versió de WordPress.com presentarà els mateixos continguts en format de pàgines i fitxes destacades. El projecte vol fomentar l'ús dels espais verds com a eina d'adaptació al canvi climàtic i de salut urbana.</p>
+
+  <h2>Justificació: per què aquesta temàtica</h2>
+  <p class="cos">Els episodis de calor extrema són cada cop més freqüents a Barcelona, i la densitat urbana fa que molts barris pateixin l'efecte illa de calor. Els parcs, els jardins i la xarxa municipal de refugis climàtics són espais clau per protegir-se'n, especialment per a la gent gran, els infants i les persones vulnerables. Tot i això, la informació sobre on són, quan obren i quins serveis ofereixen està dispersa. El projecte connecta directament amb els eixos del grau: la <b>ciutat intel·ligent</b>, perquè fa servir dades obertes per oferir un servei útil a la ciutadania, i la <b>sostenibilitat</b>, perquè posa en valor la infraestructura verda com a eina d'adaptació al canvi climàtic.</p>
+
+  <h2 style="break-before: page; margin-top: 0;">Objectius</h2>
+  <ul class="cos">
+    <li>Facilitar que qualsevol persona trobi l'espai verd o el refugi climàtic més proper en pocs segons.</li>
+    <li>Reutilitzar dades obertes oficials de l'Ajuntament de Barcelona i presentar-les de manera clara i visual.</li>
+    <li>Donar a conèixer els beneficis dels espais verds per al clima, la biodiversitat i la salut.</li>
+    <li>Comparar el desenvolupament d'un mateix lloc web amb un CMS (WordPress.com) i amb codi propi (HTML, CSS i JavaScript).</li>
+  </ul>
+
+  <h2>Funcionalitats previstes (versió HTML, CSS i JavaScript)</h2>
+  <ul class="cos">
+    <li><b>Cercador de proximitat:</b> l'usuari indica la seva ubicació (geolocalització del navegador) o tria el seu barri, i el nostre codi calcula la distància a cada espai i els ordena del més proper al més llunyà.</li>
+    <li><b>Mapa interactiu:</b> visualització dels espais sobre un mapa de la ciutat (biblioteca de codi obert MapLibre, sense claus d'accés), amb vista en 2D i una vista 3D opcional.</li>
+    <li><b>Filtres:</b> per tipus d'espai (parc, jardí, refugi interior o exterior), horari («obert ara») i altres característiques disponibles a les dades, com l'accessibilitat.</li>
+    <li><b>Mode «onada de calor»:</b> mostra només els refugis climàtics oberts en aquell moment, ordenats per distància.</li>
+    <li><b>Indicador per districte:</b> recompte d'espais verds i refugis de cada districte, presentat en una llista o gràfic generat dinàmicament.</li>
+    <li>Disseny adaptat a mòbil, menú de navegació i fitxa informativa de cada espai.</li>
+  </ul>
+
+  <h2>Dades que es faran servir</h2>
+  <p class="cos">Conjunts de dades del portal <b>Open Data BCN</b> sobre parcs i jardins de la ciutat i sobre la xarxa de refugis climàtics. Les dades es descarregaran i es guardaran dins del projecte, de manera que la web funcioni en local sense dependre de cap API externa ni de bases de dades.</p>
+
+  <h2>Estructura de les dues webs</h2>
+  <ul class="cos">
+    <li><b>Web amb WordPress.com:</b> pàgines d'Inici, Espais verds i Refugis climàtics; categories «Parcs» i «Refugis»; entrades amb fitxes destacades d'espais concrets, amb text i imatges, i un menú de navegació.</li>
+    <li><b>Web feta a mà:</b> seccions d'Inici, Mapa i cercador, Districtes i Recursos/Participa, amb els mateixos continguts principals i la part interactiva descrita a dalt.</li>
+  </ul>
+  <p class="cos">La diferència principal entre les dues versions (el pla gratuït de WordPress.com no permet afegir JavaScript propi ni connectors) servirà de base per a la comparativa que es farà a la memòria final.</p>
+
+  <footer>Programació d'Aplicacions a Internet · Grau de Gestió de Ciutats Intel·ligents i Sostenibles · UAB</footer>
+</body>
+</html>
