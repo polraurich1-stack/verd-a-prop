@@ -62,6 +62,17 @@ No cal instal·lar res. Obriu els fitxers amb un navegador modern (o amb l'exten
 | 3 · WordPress.com | Guia i textos de les pàgines inicials preparats. | Crear el lloc, tema i pàgines; categories «Parcs» i «Refugis»; 3 entrades amb imatges. |
 | 4 · Web pròpia | Portada (Inici) amb contingut, menú de navegació entre 4 pàgines, CSS propi i disseny responsive amb menú desplegable en mòbil. | Mapa interactiu (MapLibre) amb dades d'Open Data BCN, cercador de proximitat, filtres, mode «onada de calor» i indicador per districte. |
 
+### Resultats de la Part 2 amb el CSV oficial de 2025
+
+Fitxer: `2025_accidents_causa_conductor_gu_bcn.csv` (descarregat el 02/12/2026).
+
+- **2.1:** 8.072 registres d'accident. El CSV té una fila per a cada causa atribuïda al
+  conductor, i un mateix expedient pot tenir-ne més d'una. Per això hi ha 7.741 expedients
+  diferents.
+- **2.2:** el dimecres és el dia amb més accidents (1.377), seguit del divendres (1.362).
+
+Resultats comprovats amb un càlcul independent fora de la web.
+
 ## Origen del codi de partida (Part 2)
 
 La carpeta `part2-accidents/` incorpora el repositori del professorat
