@@ -15,7 +15,11 @@ perquè la ciutadania trobi el més proper a casa seva.
 
 ## Enllaços
 
-- **Repositori GitHub:** _pendent_
+- **Repositori GitHub:** https://github.com/hectorvillanuevaazuara-dot/verd-a-prop
+- **Web publicada (GitHub Pages):**
+  - Part 1 · Formulari: https://hectorvillanuevaazuara-dot.github.io/verd-a-prop/part1-formulari/
+  - Part 2 · Accidents: https://hectorvillanuevaazuara-dot.github.io/verd-a-prop/part2-accidents/
+  - Part 4 · Web Verd a prop: https://hectorvillanuevaazuara-dot.github.io/verd-a-prop/part4-web/
 - **Web WordPress.com (Part 3):** _pendent_ (vegeu [part3-wordpress/README.md](part3-wordpress/README.md))
 
 ## Estructura del repositori
