@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa · Verd a prop</title>
+  <title>Mapa i cercador · Verd a prop</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="../css/estil.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+  <script src="../dades/espais.js" defer></script>
+  <script src="../js/comu.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/mapa.js" defer></script>
 </head>
 <body>
   <header class="capcalera">
@@ -24,13 +29,60 @@
   </header>
 
   <main class="contenidor seccio">
-    <h1>Mapa</h1>
-    <p class="pendent">En construcció. Aquí hi haurà el mapa interactiu amb els parcs i refugis climàtics, el cercador de proximitat i els filtres.</p>
+    <h1>Mapa i cercador</h1>
+    <p class="entradeta-fosca">
+      Parcs, jardins i refugis climàtics de Barcelona sobre el mapa. Indica on ets i et
+      mostrarem els espais més propers, del més proper al més llunyà.
+    </p>
+
+    <form id="filtres" class="filtres" aria-label="Cercador i filtres">
+      <fieldset>
+        <legend>On ets?</legend>
+        <button type="button" id="boto-ubicacio" class="boto-petit">Fes servir la meva ubicació</button>
+        <label for="barri">o tria el teu barri</label>
+        <select id="barri">
+          <option value="">— Tria un barri —</option>
+        </select>
+        <p id="estat-ubicacio" class="estat" role="status" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tipus d'espai</legend>
+        <label class="xec"><input type="checkbox" name="tipus" value="parc" checked> <span class="punt parc"></span> Parcs i jardins</label>
+        <label class="xec"><input type="checkbox" name="tipus" value="refugi-interior" checked> <span class="punt refugi-interior"></span> Refugis interiors</label>
+        <label class="xec"><input type="checkbox" name="tipus" value="refugi-exterior" checked> <span class="punt refugi-exterior"></span> Refugis exteriors</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Districte</legend>
+        <label for="districte" class="visualment-amagat">Districte</label>
+        <select id="districte">
+          <option value="0">Tots els districtes</option>
+        </select>
+        <label for="cerca">Cerca per nom</label>
+        <input type="search" id="cerca" placeholder="p. ex. biblioteca, Ciutadella...">
+      </fieldset>
+    </form>
+
+    <div class="mapa-i-llista">
+      <div id="mapa" class="mapa" role="region" aria-label="Mapa dels espais"></div>
+      <section class="llista-espais" aria-labelledby="titol-llista">
+        <h2 id="titol-llista">Espais</h2>
+        <p id="resum-llista" class="estat" aria-live="polite"></p>
+        <ol id="llista" class="resultats-espais"></ol>
+      </section>
+    </div>
+
+    <p class="pendent">
+      <strong>Pendent per al lliurament final:</strong> filtre «obert ara», mode «onada de calor»
+      (només refugis oberts, ordenats per distància) i vista 3D del mapa.
+    </p>
   </main>
 
   <footer class="peu">
     <div class="contenidor">
       <p>Verd a prop · Projecte final PAI 2026–2027 · UAB</p>
+      <p>Dades: <a href="https://opendata-ajuntament.barcelona.cat/">Open Data BCN</a> (CC BY 4.0) · Mapa: <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
     </div>
   </footer>
 </body>

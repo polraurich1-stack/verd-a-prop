@@ -235,3 +235,283 @@ h2 {
     padding: 3rem 0;
   }
 }
+
+/* ---------- Pàgines interiors (lliurament 2) ---------- */
+.entradeta-fosca {
+  max-width: 65ch;
+  font-size: 1.1rem;
+  color: var(--text-suau);
+}
+
+.seccio-curta {
+  margin-top: 2.5rem;
+}
+
+.visualment-amagat {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Filtres del mapa */
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.filtres fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #d9e7de;
+  border-radius: var(--radi);
+  background: #fff;
+}
+
+.filtres legend {
+  padding: 0 0.3rem;
+  font-weight: 700;
+  color: var(--verd-fosc);
+}
+
+.filtres select,
+.filtres input[type="search"] {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #b9cfc1;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.filtres-linia {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.filtres-linia select {
+  width: auto;
+}
+
+.xec {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.boto-petit {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--taronja);
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.boto-petit:hover,
+.boto-petit:focus-visible {
+  background: #a94e20;
+}
+
+.estat {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-suau);
+}
+
+/* Punts de color per tipus d'espai */
+.punt {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.punt.parc,
+.tros.parc { background: #2f6b47; }
+.punt.refugi-interior,
+.tros.refugi-interior { background: #c8602a; }
+.punt.refugi-exterior,
+.tros.refugi-exterior { background: #2a7fa8; }
+
+/* Mapa i llista */
+.mapa-i-llista {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1rem;
+}
+
+.mapa {
+  min-height: 520px;
+  border-radius: var(--radi);
+  overflow: hidden;
+  background: var(--verd-clar);
+}
+
+.llista-espais h2 {
+  margin: 0 0 0.3rem;
+}
+
+.resultats-espais {
+  max-height: 470px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.espai {
+  position: relative;
+  padding: 0.6rem 4.5rem 0.6rem 0.8rem;
+  border-left: 4px solid var(--verd);
+  border-bottom: 1px solid #e3ece6;
+  background: #fff;
+}
+
+.espai.refugi-interior { border-left-color: var(--taronja); }
+.espai.refugi-exterior { border-left-color: #2a7fa8; }
+
+.espai-nom {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--verd-fosc);
+  cursor: pointer;
+}
+
+.espai-nom:hover,
+.espai-nom:focus-visible {
+  text-decoration: underline;
+}
+
+.espai-info {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-suau);
+}
+
+.espai-distancia {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.8rem;
+  font-weight: 700;
+  color: var(--taronja);
+}
+
+.pendent {
+  margin-top: 1.5rem;
+}
+
+/* Districtes */
+.xifres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.xifra {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.4rem;
+  border-left: 6px solid var(--verd);
+  border-radius: var(--radi);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(29, 74, 49, 0.07);
+}
+
+.xifra strong {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--verd);
+}
+
+.llegenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.llegenda > span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.grafic-districtes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafic-districtes li {
+  display: grid;
+  grid-template-columns: 12rem 1fr 13rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #e3ece6;
+}
+
+.grafic-nom {
+  font-weight: 600;
+}
+
+.grafic-barra {
+  display: flex;
+  height: 1.1rem;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.grafic-detall {
+  font-size: 0.9rem;
+  color: var(--text-suau);
+}
+
+.nota-dades {
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-suau);
+}
+
+.llista-recursos {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .filtres,
+  .mapa-i-llista {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa {
+    min-height: 380px;
+  }
+
+  .grafic-districtes li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .grafic-barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

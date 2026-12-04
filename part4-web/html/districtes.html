@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Districtes · Verd a prop</title>
   <link rel="stylesheet" href="../css/estil.css">
+  <script src="../dades/espais.js" defer></script>
+  <script src="../js/comu.js" defer></script>
+  <script src="../js/districtes.js" defer></script>
   <script src="../js/main.js" defer></script>
 </head>
 <body>
@@ -25,12 +28,38 @@
 
   <main class="contenidor seccio">
     <h1>Districtes</h1>
-    <p class="pendent">En construcció. Aquí hi haurà l'indicador d'espais verds i refugis climàtics per districte.</p>
+    <p class="entradeta-fosca">
+      Quants parcs, jardins i refugis climàtics té cada districte? Els recomptes es calculen
+      en directe a partir de les dades obertes de l'Ajuntament.
+    </p>
+
+    <div class="xifres" id="xifres"></div>
+
+    <form class="filtres filtres-linia" aria-label="Ordre del gràfic">
+      <label for="ordre">Ordena per</label>
+      <select id="ordre">
+        <option value="d">Número de districte</option>
+        <option value="total">Total d'espais</option>
+        <option value="parc">Parcs i jardins</option>
+        <option value="refugis">Refugis climàtics</option>
+      </select>
+    </form>
+
+    <div class="llegenda" aria-hidden="true">
+      <span><span class="punt parc"></span> Parcs i jardins</span>
+      <span><span class="punt refugi-interior"></span> Refugis interiors</span>
+      <span><span class="punt refugi-exterior"></span> Refugis exteriors</span>
+    </div>
+
+    <ol id="grafic" class="grafic-districtes" aria-label="Espais per districte"></ol>
+
+    <p class="nota-dades" id="nota-dades"></p>
   </main>
 
   <footer class="peu">
     <div class="contenidor">
       <p>Verd a prop · Projecte final PAI 2026–2027 · UAB</p>
+      <p>Dades: <a href="https://opendata-ajuntament.barcelona.cat/">Open Data BCN</a> (CC BY 4.0)</p>
     </div>
   </footer>
 </body>

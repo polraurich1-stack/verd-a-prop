@@ -1,6 +1,6 @@
 /*
   Part 4 · Verd a prop · Interactivitat comuna a totes les pàgines.
-  De moment: menú desplegable en pantalles petites.
+  Menú desplegable en pantalles petites (comú a totes les pàgines).
 */
 
 /** Obre i tanca el menú de navegació en mòbil i actualitza l'atribut aria-expanded. */
