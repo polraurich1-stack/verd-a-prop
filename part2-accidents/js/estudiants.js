@@ -5,7 +5,7 @@
   Després de completar una funció, crea l'esdeveniment corresponent sobre
   l'enllaç del menú. Aquesta connexió també forma part de l'exercici.
 
-  Estat (lliurament 2): exercicis 01 i 02 fets; 03 i 04 pendents.
+  Estat (lliurament 2): els quatre exercicis (01, 02, 03 i 04) estan fets.
 */
 
 // Ordre natural dels dies per mostrar el recompte de l'exercici 02.
@@ -104,16 +104,128 @@ function posicioDia(dia) {
   return posicio === -1 ? ORDRE_DIES.length : posicio;
 }
 
-function exercici03() {
-  // PENDENT: Calcula els accidents de cada districte i genera'n una llista HTML.
+/**
+ * Compta els accidents de cada districte.
+ * Retorna un array d'objectes { nDist, nom, total } ordenat pel número de districte.
+ * El districte -1 (accidents sense districte assignat) també s'hi inclou.
+ */
+function comptaPerDistricte() {
+  const perDistricte = {};
+  obj.forEach((accident) => {
+    const clau = accident.nDist;
+    if (!perDistricte[clau]) {
+      perDistricte[clau] = {
+        nDist: accident.nDist,
+        nom: accident.districte || "Districte desconegut",
+        total: 0
+      };
+    }
+    perDistricte[clau].total += 1;
+  });
+  return Object.values(perDistricte).sort((a, b) => a.nDist - b.nDist);
 }
 
+/** 2.3 · Calcula els accidents de cada districte i en genera una llista HTML dinàmica. */
+function exercici03() {
+  if (!hiHaDades()) return;
+
+  const districtes = comptaPerDistricte();
+  const maxim = Math.max(...districtes.map((d) => d.total));
+
+  const resultats = preparaResultats("Accidents per districte");
+
+  const llista = document.createElement("ol");
+  llista.className = "llista-districtes";
+
+  districtes.forEach((districte) => {
+    const element = document.createElement("li");
+    if (districte.total === maxim) element.classList.add("destacat");
+
+    const nom = document.createElement("span");
+    nom.className = "districte-nom";
+    nom.textContent = districte.nDist === -1
+      ? `${districte.nom} (-1)`
+      : `${districte.nDist}. ${districte.nom}`;
+
+    const barra = document.createElement("span");
+    barra.className = "districte-barra";
+    barra.style.width = `${(districte.total / maxim) * 100}%`;
+
+    const total = document.createElement("strong");
+    total.className = "districte-total";
+    total.textContent = districte.total.toLocaleString("ca-ES");
+
+    element.append(nom, barra, total);
+    llista.appendChild(element);
+  });
+
+  resultats.appendChild(llista);
+
+  const nota = document.createElement("p");
+  nota.className = "nota";
+  nota.textContent = `Total: ${obj.length.toLocaleString("ca-ES")} accidents repartits en ${districtes.length} districtes (inclòs el -1, sense districte assignat).`;
+  resultats.appendChild(nota);
+}
+
+/** 2.4 · Mostra els accidents del districte triat al selector creat per creaFormulari(). */
 function exercici04() {
   creaFormulari();
-  // PENDENT: Afegeix un eventListener al selector creat per mostrar els accidents del districte triat.
+
+  const selector = document.getElementById("districtes");
+  if (!selector) return; // No hi ha dades carregades: creaFormulari ja mostra l'avís.
+
+  // Contenidor on es pinta el resultat, sota el formulari.
+  const sortida = document.createElement("div");
+  sortida.id = "resultat-districte";
+  sortida.setAttribute("aria-live", "polite");
+  document.getElementById("resultats").appendChild(sortida);
+
+  selector.addEventListener("change", () => mostraDistricte(selector.value, sortida));
+
+  // Mostrem directament el districte que surt seleccionat per defecte.
+  mostraDistricte(selector.value, sortida);
+}
+
+/** Pinta el nombre d'accidents i l'hora més freqüent del districte indicat. */
+function mostraDistricte(nomDistricte, sortida) {
+  const accidents = obj.filter((accident) => accident.districte === nomDistricte);
+
+  sortida.replaceChildren();
+  const etiqueta = nomDistricte || "Districte desconegut";
+  sortida.appendChild(creaXifra(accidents.length, `accidents a ${etiqueta}`));
+
+  if (accidents.length === 0) return;
+
+  // Percentatge sobre el total de la ciutat.
+  const percentatge = (accidents.length / obj.length) * 100;
+
+  // Hora amb més accidents dins del districte.
+  const perHora = {};
+  accidents.forEach((accident) => {
+    perHora[accident.hora] = (perHora[accident.hora] || 0) + 1;
+  });
+  let horaMax = 0;
+  for (const hora in perHora) {
+    if (perHora[hora] > (perHora[horaMax] || 0)) horaMax = Number(hora);
+  }
+
+  const detalls = document.createElement("ul");
+  detalls.className = "llista-dies";
+  const linies = [
+    `${percentatge.toLocaleString("ca-ES", { maximumFractionDigits: 1 })} % del total de la ciutat`,
+    `Franja horària amb més accidents: de ${horaMax} a ${horaMax + 1} h (${perHora[horaMax].toLocaleString("ca-ES")})`
+  ];
+  linies.forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    detalls.appendChild(li);
+  });
+  sortida.appendChild(detalls);
 }
 
 /* ---------- Connexió del menú amb els exercicis ---------- */
 
 document.getElementById("exer01").addEventListener("click", exercici01);
 document.getElementById("exer02").addEventListener("click", exercici02);
+document.getElementById("exer03").addEventListener("click", exercici03);
+document.getElementById("exer04").addEventListener("click", exercici04);
