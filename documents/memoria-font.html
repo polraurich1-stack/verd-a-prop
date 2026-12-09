@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>Memòria · Verd a prop</title>
+<style>
+  @page { size: A4; margin: 2.1cm 2.1cm 2.3cm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d2a22; margin: 0; font-size: 11pt; line-height: 1.5; }
+  .etiqueta { font-size: 9pt; font-weight: 700; letter-spacing: .06em; color: #2f6b47; margin: 0; }
+  h1 { font-size: 28pt; margin: 6px 0 2px; }
+  .sub { color: #5b6660; font-size: 11pt; margin: 0 0 12px; }
+  .linia { height: 3px; background: #2f6b47; margin: 10px 0 14px; }
+  h2 { font-size: 15pt; color: #2f6b47; margin: 22px 0 8px; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul, ol { margin: 0 0 8px; padding-left: 1.3em; }
+  li { margin-bottom: 4px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 6px 0 12px; break-inside: auto; }
+  th { background: #2f6b47; color: #fff; text-align: left; padding: 6px 9px; }
+  td { padding: 6px 9px; border-bottom: 1px solid #d5e3da; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #f1f7f3; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #eef3ef; padding: 0 3px; border-radius: 3px; }
+  a { color: #2f6b47; }
+  figure { margin: 10px 0 14px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 9.5cm; border: 1px solid #d5e3da; border-radius: 4px; }
+  figcaption { font-size: 9pt; color: #5b6660; margin-top: 4px; }
+  .dues { display: flex; gap: 12px; }
+  .dues figure { flex: 1; }
+  .caixa { background: #f1f7f3; border-left: 4px solid #2f6b47; padding: 8px 12px; margin: 8px 0 12px; border-radius: 4px; }
+  .salt { break-before: page; }
+  footer { margin-top: 18px; border-top: 1px solid #d5e3da; padding-top: 6px; font-size: 8.5pt; color: #5b6660; }
+</style>
+</head>
+<body>
+
+<p class="etiqueta">PAI · PROJECTE FINAL 2026–2027 · LLIURAMENT FINAL</p>
+<h1>Verd a prop</h1>
+<p class="sub">Memòria del projecte · Espais verds i refugis climàtics de Barcelona<br>
+Programació d'Aplicacions a Internet · Grau de Gestió de Ciutats Intel·ligents i Sostenibles · UAB</p>
+<div class="linia"></div>
+
+<table>
+  <tr><th>Nom i cognoms</th><th>NIU</th></tr>
+  <tr><td>Pol Raurich Barba</td><td>1795396</td></tr>
+  <tr><td>Hector Villanueva Azuara</td><td>1790820</td></tr>
+</table>
+
+<h2>Enllaços del lliurament</h2>
+<table>
+  <tr><th style="width:32%">Què</th><th>Enllaç</th></tr>
+  <tr><td>Repositori GitHub (codi definitiu)</td><td><a href="https://github.com/polraurich1-stack/verd-a-prop">github.com/polraurich1-stack/verd-a-prop</a></td></tr>
+  <tr><td>Lloc WordPress.com (Part 3)</td><td><a href="https://verdaprop.wordpress.com/">verdaprop.wordpress.com</a></td></tr>
+  <tr><td>Part 1 · Formulari</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part1-formulari/">polraurich1-stack.github.io/verd-a-prop/part1-formulari/</a></td></tr>
+  <tr><td>Part 2 · Accidents</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part2-accidents/">polraurich1-stack.github.io/verd-a-prop/part2-accidents/</a></td></tr>
+  <tr><td>Part 4 · Web Verd a prop</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part4-web/">polraurich1-stack.github.io/verd-a-prop/part4-web/</a></td></tr>
+</table>
+
+<h2>1. Presentació</h2>
+<p><strong>Verd a prop</strong> és una guia dels espais verds i dels refugis climàtics de Barcelona pensada
+perquè qualsevol persona trobi el més proper a casa seva. Les onades de calor són cada cop més
+freqüents i l'efecte illa de calor fa que molts barris passin més calor que el seu entorn. La
+informació sobre on són els parcs i els refugis, quan obren i què ofereixen és dispersa; el projecte la
+reuneix a partir de les dades obertes de l'Ajuntament.</p>
+<p>El projecte té quatre parts: un formulari d'inscripció als avisos de calor (Part 1), l'anàlisi de les
+dades d'accidents de trànsit de 2025 proposada pel professorat (Part 2), una versió del lloc feta amb
+WordPress.com (Part 3) i la mateixa web feta des de zero amb HTML, CSS i JavaScript (Part 4). Fer el
+mateix lloc de dues maneres ens ha permès comparar-les (apartat 4).</p>
+
+<h2>2. Funcionalitats implementades</h2>
+
+<h3>Part 1 · Formulari d'avisos d'onada de calor</h3>
+<ul>
+  <li>Camps: nom i cognoms, rang d'edat, codi postal, correu, contrasenya, confirmació i acceptació de la privacitat.</li>
+  <li><strong>Validació progressiva</strong> en tres moments: mentre s'escriu, en sortir del camp i en enviar. Els errors es mostren al costat de cada camp, amb <code>aria-live</code>.</li>
+  <li>No es pot passar a un camp posterior si un d'anterior és incorrecte: el focus torna al primer camp erroni.</li>
+  <li>Nom: només lletres, espais, guions i apòstrofs, com a mínim nom i un cognom; en sortir del camp es posa majúscula a cada paraula.</li>
+  <li>Codi postal de 5 dígits i correu amb <code>@</code> i un punt al domini.</li>
+  <li>Contrasenya: mínim 8 caràcters, una majúscula, una minúscula, dos dígits i un signe; el missatge diu exactament què falta. Botons <em>Mostra/Amaga</em>.</li>
+  <li>Botó <strong>Esborrar</strong> que neteja camps, errors i resum, i <strong>resum final</strong> de les dades enviades sense mostrar les contrasenyes.</li>
+  <li>Tot sense expressions regulars, tal com demana l'enunciat: es recorre el text caràcter a caràcter.</li>
+</ul>
+
+<h3>Part 2 · Anàlisi de dades d'accidents de Barcelona (2025)</h3>
+<p>Partim del repositori del professorat (incorporat amb <code>git subtree</code>, sense modificar
+<code>index.html</code>, <code>script.js</code> ni <code>style.css</code>). El codi propi és a
+<code>js/estudiants.js</code> i <code>css/estudiants.css</code>, i cada exercici es connecta al menú amb
+<code>addEventListener</code>.</p>
+<table>
+  <tr><th style="width:26%">Exercici</th><th>Què fa</th><th style="width:30%">Resultat amb el CSV oficial de 2025</th></tr>
+  <tr><td>2.1 Total d'accidents</td><td>Compta els registres carregats i els mostra com a xifra destacada.</td><td>8.072 registres (7.741 expedients: un expedient pot tenir més d'una causa)</td></tr>
+  <tr><td>2.2 Dia amb més accidents</td><td>Recompte per dia amb un objecte, cerca del màxim i llista de dilluns a diumenge amb el dia destacat.</td><td>Dimecres, 1.377 (seguit de divendres, 1.362)</td></tr>
+  <tr><td>2.3 Accidents per districte</td><td>Llista HTML creada dinàmicament, ordenada pel codi, amb una barra proporcional. El districte <code>-1</code> (sense dada) es tractaria a part si aparegués.</td><td>Eixample 2.009 · Sant Martí 1.097 · Sants-Montjuïc 963 · … · Ciutat Vella 419</td></tr>
+  <tr><td>2.4 Districte seleccionat</td><td>Fa servir el selector de <code>creaFormulari()</code> i escolta l'esdeveniment <code>change</code>: total, % sobre la ciutat i franja horària amb més accidents.</td><td>p. ex. Eixample: 24,9 % del total, franja de 14 a 15 h (150)</td></tr>
+</table>
+<p>Els resultats s'han comprovat amb un càlcul independent: consultes SQL a l'API d'Open Data BCN sobre el
+mateix recurs (recompte per districte i per hora) i un CSV de prova carregat a la pàgina.</p>
+
+<h3>Part 3 · Lloc WordPress.com</h3>
+<ul>
+  <li>Lloc públic <strong>verdaprop.wordpress.com</strong> amb el pla gratuït, tema de blocs <em>Assembler</em> i idioma català.</li>
+  <li>Pàgines <strong>Inici</strong> (pàgina d'inici estàtica), <strong>Espais verds</strong> i <strong>Refugis climàtics</strong>, amb menú de navegació a la capçalera.</li>
+  <li>Categories <strong>Parcs</strong> i <strong>Refugis</strong> i <strong>3 entrades</strong> amb imatge destacada: Parc de la Ciutadella, Laberint d'Horta i Biblioteca Jaume Fuster.</li>
+  <li>Les pàgines mostren automàticament les entrades de la seva categoria amb el bloc «Darreres entrades».</li>
+  <li>Imatges de Wikimedia Commons amb llicència lliure, text alternatiu i crèdit de l'autor.</li>
+  <li>Capçalera amb botó «Mapa interactiu» cap a la Part 4 i peu amb les dades del projecte.</li>
+</ul>
+
+<h3>Part 4 · Web Verd a prop (HTML, CSS i JavaScript)</h3>
+<ul>
+  <li><strong>4 pàgines</strong> (Inici, Mapa i cercador, Districtes, Participa) amb menú responsive i disseny adaptat a mòbil.</li>
+  <li><strong>865 espais reals</strong> d'Open Data BCN: 358 parcs i jardins i 507 refugis climàtics (479 interiors i 28 exteriors). Les dades es desen a <code>dades/espais.js</code> perquè la web funcioni en local sense API.</li>
+  <li><strong>Mapa interactiu</strong> amb MapLibre i fons d'OpenFreeMap (sense claus), colors per tipus i fitxa emergent de cada espai.</li>
+  <li><strong>Cercador de proximitat</strong>: ubicació del navegador o barri triat; la distància es calcula amb la fórmula del haversine i la llista s'ordena del més proper al més llunyà.</li>
+  <li><strong>Filtres</strong> per tipus, districte, nom i <strong>horari («només els oberts»)</strong>, amb opció de consultar un altre moment (p. ex. un dia d'estiu).</li>
+  <li><strong>Mode «onada de calor»</strong>: mostra només els refugis oberts en aquell moment, ordenats per distància, amb consells i el telèfon d'emergències.</li>
+  <li><strong>Vista 3D</strong>: inclina el mapa i aixeca els edificis amb la seva alçada (capa <code>fill-extrusion</code>).</li>
+  <li><strong>Fitxa de cada espai</strong>: tipus, adreça, barri, distància, estat (obert/tancat i fins quan), horari complet i enllaç «Com arribar-hi a peu».</li>
+  <li><strong>Indicador per districte</strong>: recompte de parcs i refugis de cada districte amb un gràfic de barres generat amb JavaScript i opcions d'ordenació.</li>
+  <li>Pàgina <strong>Participa</strong> amb consells per a la calor, recursos i enllaç al formulari de la Part 1.</li>
+</ul>
+
+<div class="dues">
+  <figure><img src="captures/part4-mapa-calor.jpg" alt="Pàgina Mapa i cercador amb el mode onada de calor activat"><figcaption>Part 4 · Filtres i llista en mode «onada de calor» (refugis oberts a prop del Raval un dia de juliol).</figcaption></figure>
+</div>
+
+<h2 class="salt">3. Dificultats i com les hem resolt</h2>
+<table>
+  <tr><th style="width:27%">Dificultat</th><th>Solució</th></tr>
+  <tr><td>Validar el formulari sense expressions regulars</td><td>Funcions auxiliars pròpies (<code>esLletra</code>, <code>esDigit</code>) que recorren el text caràcter a caràcter. Per saber si un caràcter és una lletra (amb accents, ç, ñ) es compara la versió en majúscules i en minúscules.</td></tr>
+  <tr><td>Impedir passar a un camp si un d'anterior és incorrecte</td><td>Llista ordenada de camps i un esdeveniment <code>focus</code> a cada camp que, si hi ha un camp anterior amb error, hi torna el focus i mostra el missatge.</td></tr>
+  <tr><td>Interpretar el CSV d'accidents</td><td>El CSV té una fila per a cada causa atribuïda al conductor: 8.072 registres però 7.741 expedients. Ho hem explicat a la pàgina per no confondre «accidents» i «registres». També hem previst el valor <code>-1</code> (districte desconegut) tot i que el CSV de 2025 no en té.</td></tr>
+  <tr><td>Obtenir dades d'espais verds i refugis</td><td>Les dades d'Open Data BCN tenen molts camps i duplicats. Un script en Python (<code>genera_espais.py</code>) en treu només els camps necessaris i elimina repeticions. El tipus de refugi (interior o exterior) no ve a les dades i es dedueix del nom.</td></tr>
+  <tr><td>Fer funcionar la web sense servidor</td><td>Obrint els fitxers en local (<code>file://</code>) el navegador no deixa llegir un JSON amb <code>fetch</code>. Les dades es guarden com a fitxer <code>.js</code> amb una constant.</td></tr>
+  <tr><td>Filtre «obert ara»: l'horari és text lliure</td><td>L'horari dels refugis arriba com un text sense separadors (p. ex. «De dilluns a divendresde 09.00 h a 14.00 hDissabtede…»), amb períodes de l'any, dies, hores, tancaments i excepcions. Hem escrit un intèrpret (<code>js/horaris.js</code>) que llegeix el text de manera seqüencial i el converteix en franges {període, dies, hora d'inici, hora de fi}. Interpreta els 462 horaris que tenen text; 45 refugis no tenen horari a les dades i es marquen com a «horari no disponible». Els parcs no tenen horari a les dades i s'usa l'horari general orientatiu de l'Ajuntament.</td></tr>
+  <tr><td>Períodes que travessen el cap d'any</td><td>Un període «de setembre a juny» no es pot comprovar amb un simple «inici ≤ data ≤ fi». Si l'inici és posterior a la fi, la data hi és si és posterior a l'inici <em>o</em> anterior a la fi.</td></tr>
+  <tr><td>Mode onada de calor a l'hivern</td><td>Molts refugis només obren a l'estiu. Hem afegit un selector de data i hora per poder provar el mode amb un dia d'estiu i un missatge clar quan no hi ha cap refugi obert.</td></tr>
+  <tr><td>Mapa i vista 3D</td><td>MapLibre necessita les dades en GeoJSON: es converteixen els espais filtrats i s'actualitza la font del mapa amb <code>setData</code> a cada canvi de filtre. Per al 3D s'afegeix una capa d'edificis per sota dels punts.</td></tr>
+  <tr><td>Seguretat en les fitxes del mapa</td><td>Les fitxes es generen amb HTML; s'escapen els caràcters especials dels textos que venen de les dades abans d'inserir-los.</td></tr>
+  <tr><td>WordPress.com: personalització limitada</td><td>El pla gratuït no deixa canviar colors ni tipografies, afegir JavaScript ni treure el bàner. Hem aprofitat els blocs disponibles (llista automàtica d'entrades per categoria, botons, imatges) i hem enllaçat a la web pròpia per a la part interactiva.</td></tr>
+</table>
+
+<h2>4. Comparativa: WordPress.com i desenvolupament des de zero</h2>
+<table>
+  <tr><th style="width:20%">Aspecte</th><th style="width:40%">WordPress.com (pla gratuït)</th><th>HTML, CSS i JavaScript des de zero</th></tr>
+  <tr><td>Temps per tenir el lloc publicat</td><td>Molt ràpid: en menys d'una hora hi havia lloc, tema, pàgines, menú i entrades.</td><td>Molt més lent: estructura, estils, dades i lògica s'han hagut de fer a mà durant diverses setmanes.</td></tr>
+  <tr><td>Coneixements necessaris</td><td>Cap de programació. Editor visual de blocs.</td><td>HTML semàntic, CSS (graella, flex, <em>media queries</em>), JavaScript, DOM, esdeveniments i Git.</td></tr>
+  <tr><td>Disseny</td><td>Limitat al tema triat. Colors, tipografies i CSS propi requereixen un pla de pagament.</td><td>Control total: paleta pròpia, tipografia, components i disseny adaptat exactament com volíem.</td></tr>
+  <tr><td>Interactivitat</td><td>No es pot afegir JavaScript ni connectors: no hi ha mapa interactiu, ni cercador per proximitat, ni filtres d'horari.</td><td>Mapa, geolocalització, càlcul de distàncies, filtres, mode onada de calor, vista 3D i gràfics generats amb JavaScript.</td></tr>
+  <tr><td>Dades obertes</td><td>S'han d'escriure a mà com a pàgines o entrades: hem fet 3 fitxes.</td><td>Es carreguen els 865 espais reals d'una vegada i s'actualitzen tornant a executar l'script.</td></tr>
+  <tr><td>Gestió del contingut</td><td>Molt còmoda: qualsevol persona pot afegir entrades, imatges i categories sense tocar codi.</td><td>Cal editar els fitxers i saber programar per canviar textos o afegir seccions.</td></tr>
+  <tr><td>Allotjament i cost</td><td>Inclòs i gratuït, però amb subdomini de wordpress.com i bàner publicitari.</td><td>Gratuït a GitHub Pages, amb l'historial del codi a Git. Sense publicitat.</td></tr>
+  <tr><td>Accessibilitat i SEO</td><td>El tema ja aporta una estructura correcta; nosaltres hem afegit textos alternatius a les imatges.</td><td>En som responsables: etiquetes semàntiques, <code>aria-live</code>, textos alternatius, navegació amb teclat i contrast.</td></tr>
+  <tr><td>Manteniment</td><td>WordPress.com s'encarrega de les actualitzacions i la seguretat.</td><td>Sense servidor ni base de dades hi ha poc manteniment, però les biblioteques externes (MapLibre) i les dades s'han d'anar revisant.</td></tr>
+</table>
+<div class="caixa">
+<p><strong>Conclusió de la comparativa.</strong> WordPress.com és la millor opció quan el que importa és
+publicar contingut ràpidament i que el pugui mantenir gent sense coneixements tècnics: per a una guia
+informativa amb fitxes, ha estat suficient. En canvi, el valor principal de <em>Verd a prop</em> (trobar el refugi
+obert més proper en pocs segons a partir de dades obertes) només ha estat possible amb el desenvolupament
+des de zero, perquè depèn de JavaScript propi. Les dues versions es complementen: la de WordPress.com explica
+i divulga, i la feta a mà ofereix el servei interactiu.</p>
+</div>
+
+<div class="dues">
+  <figure><img src="captures/wp-inici.jpg" alt="Pàgina d'inici del lloc WordPress.com"><figcaption>Part 3 · Pàgina d'inici a WordPress.com.</figcaption></figure>
+  <figure><img src="captures/wp-fitxes.jpg" alt="Fitxes destacades al lloc WordPress.com"><figcaption>Part 3 · Les 3 entrades amb imatge destacada.</figcaption></figure>
+</div>
+
+<h2>5. Proves realitzades</h2>
+<ul>
+  <li><strong>Part 1:</strong> prova automàtica al navegador de cada camp amb valors correctes i incorrectes, del bloqueig de camps posteriors, de l'enviament, del resum (sense contrasenyes) i del botó Esborrar.</li>
+  <li><strong>Part 2:</strong> resultats comparats amb consultes SQL independents a l'API d'Open Data BCN sobre el recurs de 2025 (totals per districte i per hora).</li>
+  <li><strong>Part 4:</strong> l'intèrpret d'horaris s'ha provat amb Node.js sobre els 507 refugis i amb dates d'hivern i d'estiu, de dia i de nit; s'ha revisat a mà una mostra d'horaris interpretats. La consola del navegador no mostra errors de JavaScript.</li>
+  <li><strong>Part 3:</strong> comprovació que el lloc és públic i visible sense iniciar sessió.</li>
+</ul>
+
+<div class="dues">
+  <figure><img src="captures/part1-formulari.jpg" alt="Formulari de la Part 1 amb missatges d'error"><figcaption>Part 1 · Validació progressiva del formulari.</figcaption></figure>
+  <figure><img src="captures/part4-districtes.jpg" alt="Gràfic d'espais per districte"><figcaption>Part 4 · Indicador per districte.</figcaption></figure>
+</div>
+
+<h2>6. Treball pendent i millores possibles</h2>
+<ul>
+  <li>Filtre d'accessibilitat: les dades obertes que hem fet servir no inclouen aquesta informació de manera sistemàtica.</li>
+  <li>Calendari de festius per interpretar correctament els horaris de «diumenges i festius».</li>
+  <li>Actualitzar les dades automàticament des de l'API d'Open Data BCN en lloc de fer-ho amb un script.</li>
+</ul>
+
+<h2>7. Fonts i eines</h2>
+<ul>
+  <li>Dades: Open Data BCN (CC BY 4.0): <em>Parcs i jardins de la ciutat de Barcelona</em>, <em>Xarxa de refugis climàtics a la ciutat de Barcelona</em> i <em>Accidents gestionats per la Guàrdia Urbana. Causes de conductor</em> (2025).</li>
+  <li>Mapa: MapLibre GL JS i OpenFreeMap (© OpenStreetMap). Imatges de WordPress.com: Wikimedia Commons.</li>
+  <li>Eines d'IA generativa: hem fet servir Claude (Anthropic) com a suport per planificar, generar una primera versió del codi i revisar textos. L'equip ha revisat i entès tot el codi lliurat i n'explicarà el funcionament a la defensa.</li>
+</ul>
+
+<footer>Verd a prop · Memòria del projecte final · Programació d'Aplicacions a Internet · Grau de Gestió de Ciutats Intel·ligents i Sostenibles · UAB · Desembre de 2026</footer>
+</body>
+</html>

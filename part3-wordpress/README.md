@@ -1,81 +1,50 @@
 # Part 3 · Verd a prop a WordPress.com
 
-- **URL del lloc:** _pendent_
-- **Tema:** _pendent_
+- **URL pública del lloc:** https://verdaprop.wordpress.com/
+- **Pla:** gratuït (adreça `verdaprop.wordpress.com`, sense domini propi ni connectors)
+- **Tema:** Assembler (tema de blocs gratuït de WordPress.com)
+- **Idioma del lloc:** català
+- **Data de publicació:** 09/12/2026
 
-## Què demana el lliurament 2
+## Estructura del lloc
 
-Lloc creat a WordPress.com, amb el tema triat i les pàgines inicials.
+| Element | Contingut |
+|---|---|
+| Pàgina **Inici** (pàgina d'inici estàtica) | Presentació del projecte, per què són importants els espais verds, bloc «Darreres entrades» amb les fitxes destacades i botó cap a la web feta a mà |
+| Pàgina **Espais verds** | Imatge, text sobre la xarxa de parcs, horaris generals i llistat automàtic de les entrades de la categoria *Parcs* |
+| Pàgina **Refugis climàtics** | Imatge, què és un refugi climàtic, consells per a la calor, enllaç a la web municipal i llistat de la categoria *Refugis* |
+| Categoria **Parcs** | Parc de la Ciutadella · Laberint d'Horta |
+| Categoria **Refugis** | Biblioteca Jaume Fuster |
+| **Menú** | Inici · Espais verds · Refugis climàtics, i botó «Mapa interactiu» a la capçalera |
+| **Peu** | Descripció, dades del projecte (PAI · UAB), font de les dades i autoria |
 
-## Pas a pas
+### Entrades (fitxes destacades)
 
-1. Entreu a **wordpress.com** i creeu un compte (o feu servir el d'un dels dos).
-2. Feu **Crear un lloc** i trieu una adreça gratuïta del tipus `verdaprop.wordpress.com`
-   (si no és lliure, `verdaprop-bcn`, `verdaprop2026`...).
-3. Al moment de triar el pla, escolliu el **pla gratuït**. No compreu cap domini ni pla.
-4. **Tema:** a *Aparença → Temes*, filtreu per **Gratuït**. Busqueu un tema net i amb
-   bona llegibilitat. Els temes per defecte de WordPress (sèrie *Twenty Twenty-...*) són
-   gratuïts i fàcils de personalitzar.
-5. **Identitat del lloc** (*Configuració → General*):
-   - Títol: `Verd a prop`
-   - Descripció: `Espais verds i refugis climàtics de Barcelona`
-   - Idioma del lloc: català
-6. **Colors:** al personalitzador del tema, poseu el verd `#2f6b47` i el taronja `#c8602a`,
-   que són els mateixos que a la web feta a mà.
-7. Creeu les **tres pàgines** de sota (*Pàgines → Afegeix*) i publiqueu-les.
-8. **Menú** (*Aparença → Editor → Navegació*): Inici · Espais verds · Refugis climàtics.
-9. Configureu **Inici** com a pàgina d'inici estàtica (*Configuració → Lectura*).
-10. Feu el lloc **públic** (*Configuració → Privadesa → Públic*). Si no, el professorat no el veurà.
-11. Apunteu la URL i el tema en aquest fitxer.
+1. [Parc de la Ciutadella: el gran pulmó verd del centre](https://verdaprop.wordpress.com/2026/12/09/parc-de-la-ciutadella/) · categoria *Parcs*
+2. [Laberint d'Horta: el jardí més antic de Barcelona](https://verdaprop.wordpress.com/2026/12/09/laberint-dhorta/) · categoria *Parcs*
+3. [Biblioteca Jaume Fuster: un refugi climàtic a Gràcia](https://verdaprop.wordpress.com/2026/12/09/biblioteca-jaume-fuster/) · categoria *Refugis*
 
-> Per al lliurament final caldrà afegir 2 categories pròpies («Parcs» i «Refugis»)
-> i 3 entrades amb text i imatges. De moment no cal.
+Cada entrada té imatge destacada, extracte, text amb subtítol i una llista amb l'adreça,
+l'horari i els serveis.
 
-## Textos de les pàgines
+## Imatges i llicències
 
-### Inici
+Totes les imatges són de Wikimedia Commons, amb text alternatiu i crèdit al peu:
 
-**Troba el verd més a prop teu**
+| Imatge | Autor | Llicència |
+|---|---|---|
+| Font de la Cascada, Parc de la Ciutadella | Notaris | CC0 |
+| Laberint d'Horta, topiària | Canaan | CC BY-SA 4.0 |
+| Biblioteca Jaume Fuster, plaça de Lesseps | Enric | CC BY 4.0 |
 
-Verd a prop és una guia dels espais verds i els refugis climàtics de Barcelona. Volem que
-qualsevol persona pugui trobar el parc o el refugi més proper a casa seva, saber si és
-obert i quins serveis ofereix.
+## Limitacions trobades amb el pla gratuït
 
-Les onades de calor són cada cop més freqüents. A la ciutat, l'efecte illa de calor fa que
-la temperatura sigui més alta que a l'entorn. Els parcs, els jardins i els refugis climàtics
-ens ajuden a protegir-nos-en.
+- No es pot afegir JavaScript propi ni instal·lar connectors: no hi pot haver mapa
+  interactiu, cercador per proximitat ni filtre «obert ara». Per això el botó de la
+  capçalera porta a la web feta a mà (Part 4).
+- Els estils personalitzats (colors i tipografies propis) i treure el bàner de WordPress.com
+  requereixen un pla de pagament. S'ha mantingut l'estil per defecte del tema.
+- L'adreça és un subdomini de wordpress.com.
 
-- **Calor a la ciutat:** els espais verds rebaixen la temperatura dels carrers.
-- **Refugis climàtics:** espais amb confort tèrmic oberts a tothom durant les onades de calor.
-- **Salut i benestar:** els parcs afavoreixen l'activitat física i redueixen l'estrès.
-
-### Espais verds
-
-Barcelona té una xarxa de parcs i jardins repartits per tots els districtes: des de grans
-parcs urbans fins a jardins de barri i interiors d'illa. A més de ser llocs d'estada i lleure,
-aporten ombra, frescor i biodiversitat.
-
-En aquesta secció presentem alguns dels espais verds de la ciutat i els serveis que hi
-podeu trobar: zones d'ombra, fonts d'aigua, àrees de joc i accessibilitat.
-
-_(Afegir-hi una imatge pròpia o amb llicència lliure d'un parc de Barcelona.)_
-
-### Refugis climàtics
-
-Els refugis climàtics són equipaments i espais públics (biblioteques, centres cívics, escoles,
-parcs...) que ofereixen confort tèrmic durant els episodis de calor. Hi pot anar qualsevol
-persona, i són especialment importants per a la gent gran, els infants i les persones
-vulnerables.
-
-Consells per als dies de calor:
-
-- Beu aigua sovint, encara que no tingueu set.
-- Eviteu sortir a les hores centrals del dia.
-- Busqueu l'ombra i els espais frescos més propers.
-
-_(Afegir-hi una imatge i, si es pot, un enllaç a la xarxa de refugis climàtics de l'Ajuntament.)_
-
-## Imatges
-
-Feu servir fotos pròpies o d'un banc d'imatges amb llicència lliure (per exemple, Wikimedia
-Commons o Unsplash) i escriviu-ne sempre el **text alternatiu**.
+Aquestes limitacions s'expliquen a la comparativa de la memòria
+(`documents/Memoria_Verd_a_prop.pdf`).

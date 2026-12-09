@@ -171,12 +171,12 @@ function estatObertura(espai, data = new Date()) {
   }
   const ara = obertes.find((f) => minuts >= f.inici && minuts < f.fi);
   if (ara) {
-    return { estat: "obert", text: `Obert ara · fins a les ${formataHora(ara.fi)}` };
+    return { estat: "obert", text: `Obert · fins a les ${formataHora(ara.fi)}` };
   }
   const seguent = obertes.filter((f) => f.inici > minuts).sort((a, b) => a.inici - b.inici)[0];
   return {
     estat: "tancat",
-    text: seguent ? `Tancat ara · obre a les ${formataHora(seguent.inici)}` : "Tancat fins demà"
+    text: seguent ? `Tancat · obre a les ${formataHora(seguent.inici)}` : "Tancat la resta del dia"
   };
 }
 
