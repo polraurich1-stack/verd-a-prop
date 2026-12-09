@@ -259,7 +259,7 @@ h2 {
 /* Filtres del mapa */
 .filtres {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin: 1.5rem 0;
 }
@@ -282,7 +282,8 @@ h2 {
 }
 
 .filtres select,
-.filtres input[type="search"] {
+.filtres input[type="search"],
+.filtres input[type="datetime-local"] {
   width: 100%;
   padding: 0.5rem;
   border: 1px solid #b9cfc1;
@@ -513,5 +514,93 @@ h2 {
   .grafic-barra {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+/* ---------- Lliurament final: horaris, onada de calor i 3D ---------- */
+.ajuda {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-suau);
+}
+
+.boto-secundari {
+  align-self: flex-start;
+  border: 2px solid var(--verd);
+  background: #fff;
+  color: var(--verd-fosc);
+}
+
+.boto-secundari:hover,
+.boto-secundari:focus-visible,
+.boto-secundari[aria-pressed="true"] {
+  background: var(--verd);
+  color: #fff;
+}
+
+.barra-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+}
+
+.boto-calor {
+  padding: 0.7rem 1.2rem;
+  border: 2px solid #b3261e;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  color: #b3261e;
+  cursor: pointer;
+}
+
+.boto-calor:hover,
+.boto-calor:focus-visible,
+.boto-calor[aria-pressed="true"] {
+  background: #b3261e;
+  color: #fff;
+}
+
+.avis-calor {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 5px solid #b3261e;
+  border-radius: 0.5rem;
+  background: #fdecea;
+}
+
+.avis-calor p {
+  margin: 0 0 0.3rem;
+}
+
+.etiqueta-horari {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.etiqueta-horari.obert { background: #dff3e5; color: #1d6b3a; }
+.etiqueta-horari.tancat { background: #fbe3e1; color: #9b2b22; }
+.etiqueta-horari.desconegut { background: #eef0ef; color: var(--text-suau); }
+
+.fitxa-enllac {
+  font-weight: 700;
+}
+
+.nota-dades {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-suau);
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .filtres {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

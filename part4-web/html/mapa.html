@@ -9,6 +9,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
   <script src="../dades/espais.js" defer></script>
   <script src="../js/comu.js" defer></script>
+  <script src="../js/horaris.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/mapa.js" defer></script>
 </head>
@@ -62,7 +63,27 @@
         <label for="cerca">Cerca per nom</label>
         <input type="search" id="cerca" placeholder="p. ex. biblioteca, Ciutadella...">
       </fieldset>
+
+      <fieldset>
+        <legend>Horari</legend>
+        <label class="xec"><input type="checkbox" id="obert-ara"> Només els espais oberts</label>
+        <label for="moment">Consulta per a</label>
+        <input type="datetime-local" id="moment">
+        <button type="button" id="boto-ara" class="boto-petit boto-secundari">Ara</button>
+        <p class="ajuda">Per defecte, l'hora actual. Pots triar un altre moment (p. ex. un dia d'estiu).</p>
+      </fieldset>
     </form>
+
+    <div class="barra-modes">
+      <button type="button" id="boto-calor" class="boto-calor" aria-pressed="false">🌡️ Mode onada de calor</button>
+      <button type="button" id="boto-3d" class="boto-petit boto-secundari" aria-pressed="false">Vista 3D</button>
+    </div>
+    <div id="avis-calor" class="avis-calor" hidden>
+      <p><strong>Mode onada de calor activat.</strong> Es mostren només els refugis climàtics oberts en el
+      moment triat, del més proper al més llunyà. Beu aigua, busca l'ombra i evita sortir a les hores
+      centrals del dia. En cas d'emergència, truca al <strong>112</strong>.</p>
+      <p id="avis-calor-estat" class="estat" role="status" aria-live="polite"></p>
+    </div>
 
     <div class="mapa-i-llista">
       <div id="mapa" class="mapa" role="region" aria-label="Mapa dels espais"></div>
@@ -73,9 +94,10 @@
       </section>
     </div>
 
-    <p class="pendent">
-      <strong>Pendent per al lliurament final:</strong> filtre «obert ara», mode «onada de calor»
-      (només refugis oberts, ordenats per distància) i vista 3D del mapa.
+    <p class="nota-dades">
+      Els horaris dels refugis surten del text d'Open Data BCN i el nostre codi l'interpreta
+      (<code>js/horaris.js</code>). Per als parcs es fa servir l'horari general orientatiu de
+      l'Ajuntament. Abans d'anar-hi, confirma l'horari a la web de l'equipament.
     </p>
   </main>
 

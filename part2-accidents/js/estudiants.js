@@ -5,7 +5,8 @@
   Després de completar una funció, crea l'esdeveniment corresponent sobre
   l'enllaç del menú. Aquesta connexió també forma part de l'exercici.
 
-  Estat (lliurament 2): els quatre exercicis (01, 02, 03 i 04) estan fets.
+  Estat (lliurament final): els quatre exercicis (01, 02, 03 i 04) estan fets i comprovats
+  amb el CSV oficial de 2025.
 */
 
 // Ordre natural dels dies per mostrar el recompte de l'exercici 02.
@@ -163,7 +164,10 @@ function exercici03() {
 
   const nota = document.createElement("p");
   nota.className = "nota";
-  nota.textContent = `Total: ${obj.length.toLocaleString("ca-ES")} accidents repartits en ${districtes.length} districtes (inclòs el -1, sense districte assignat).`;
+  // El valor -1 indica que no es disposa del districte; només ho expliquem si apareix.
+  const hiHaDesconegut = districtes.some((d) => d.nDist === -1);
+  nota.textContent = `Total: ${obj.length.toLocaleString("ca-ES")} accidents repartits en ${districtes.length} districtes` +
+    (hiHaDesconegut ? " (inclòs el -1, accidents sense districte assignat)." : ".");
   resultats.appendChild(nota);
 }
 

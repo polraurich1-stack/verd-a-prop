@@ -3,6 +3,9 @@
   - Mapa MapLibre (sense claus d'accés) amb tots els espais.
   - Filtres per tipus, districte i nom.
   - Cercador de proximitat: ubicació del navegador o barri triat.
+  - Filtre «obert ara» (o en un altre moment) a partir dels horaris (js/horaris.js).
+  - Mode «onada de calor»: només refugis oberts, ordenats per distància.
+  - Vista 3D: inclina el mapa i aixeca els edificis.
 */
 
 const MAX_LLISTA = 25; // espais que es mostren a la llista
@@ -11,6 +14,13 @@ const MAX_LLISTA = 25; // espais que es mostren a la llista
 let mapa = null;
 let origen = null; // { lat, lon, text } quan l'usuari ha indicat on és
 let marcadorOrigen = null;
+let modeCalor = false;
+
+/** Moment per al qual es calculen els horaris: el triat al formulari o ara mateix. */
+function momentConsulta() {
+  const valor = document.getElementById("moment").value;
+  return valor ? new Date(valor) : new Date();
+}
 
 /* ---------- Preparació dels selectors ---------- */
 
@@ -68,15 +78,18 @@ function espaisFiltrats() {
   const tipusActius = [...document.querySelectorAll('input[name="tipus"]:checked')].map((c) => c.value);
   const districte = Number(document.getElementById("districte").value);
   const text = document.getElementById("cerca").value.trim().toLowerCase();
+  const nomesOberts = modeCalor || document.getElementById("obert-ara").checked;
+  const moment = momentConsulta();
 
   const resultat = ESPAIS.filter((espai) =>
-    tipusActius.includes(espai.tipus) &&
+    (modeCalor ? espai.tipus !== "parc" : tipusActius.includes(espai.tipus)) &&
     (districte === 0 || espai.d === districte) &&
     (text === "" || espai.nom.toLowerCase().includes(text) || espai.barri.toLowerCase().includes(text))
   ).map((espai) => ({
     ...espai,
+    obertura: estatObertura(espai, moment),
     distancia: origen ? distanciaKm(origen.lat, origen.lon, espai.lat, espai.lon) : null
-  }));
+  })).filter((espai) => !nomesOberts || espai.obertura.estat === "obert");
 
   if (origen) {
     resultat.sort((a, b) => a.distancia - b.distancia);
@@ -95,7 +108,9 @@ function pintaLlista(espais) {
   const resum = document.getElementById("resum-llista");
   const total = espais.length.toLocaleString("ca-ES");
   if (espais.length === 0) {
-    resum.textContent = "Cap espai compleix els filtres.";
+    resum.textContent = modeCalor
+      ? "No hi ha cap refugi obert en aquest moment. Prova una altra hora o un dia d'estiu."
+      : "Cap espai compleix els filtres.";
     return;
   }
   resum.textContent = origen
@@ -116,7 +131,11 @@ function pintaLlista(espais) {
     info.className = "espai-info";
     info.textContent = `${TIPUS[espai.tipus].nom} · ${espai.barri} (${espai.districte})`;
 
-    element.append(nom, info);
+    const horari = document.createElement("span");
+    horari.className = `etiqueta-horari ${espai.obertura.estat}`;
+    horari.textContent = espai.obertura.text;
+
+    element.append(nom, info, horari);
 
     if (espai.distancia !== null) {
       const distancia = document.createElement("span");
@@ -144,7 +163,12 @@ function aGeoJSON(espais) {
         adreca: espai.adreca,
         barri: espai.barri,
         districte: espai.districte,
-        horari: espai.horari || ""
+        horari: espai.horari || "",
+        obertura: espai.obertura ? espai.obertura.text : "",
+        estat: espai.obertura ? espai.obertura.estat : "",
+        lat: espai.lat,
+        lon: espai.lon,
+        distancia: espai.distancia === null || espai.distancia === undefined ? "" : formataDistancia(espai.distancia)
       }
     }))
   };
@@ -157,7 +181,13 @@ function fitxaHTML(p) {
   let html = `<strong>${escapa(p.nom)}</strong><br><em>${escapa(TIPUS[p.tipus].nom)}</em>`;
   if (p.adreca) html += `<br>${escapa(p.adreca)}`;
   html += `<br>${escapa(p.barri)} · ${escapa(p.districte)}`;
-  if (p.horari) html += `<br><small><b>Horari:</b> ${escapa(p.horari)}</small>`;
+  if (p.distancia) html += `<br>A ${escapa(p.distancia)} ${origen ? escapa(origen.text) : ""}`;
+  if (p.obertura) html += `<br><span class="etiqueta-horari ${escapa(p.estat)}">${escapa(p.obertura)}</span>`;
+  if (p.horari) html += `<br><small><b>Horari complet:</b> ${escapa(p.horari)}</small>`;
+  // Enllaç per calcular la ruta a peu amb OpenStreetMap (des de l'origen, si n'hi ha).
+  const desde = origen ? `${origen.lat},${origen.lon}` : "";
+  const ruta = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${desde}%3B${p.lat},${p.lon}`;
+  html += `<br><a class="fitxa-enllac" href="${ruta}" target="_blank" rel="noopener">Com arribar-hi a peu ↗</a>`;
   return html;
 }
 
@@ -213,9 +243,62 @@ function enfocaEspai(espai) {
   mapa.flyTo({ center: [espai.lon, espai.lat], zoom: 16 });
   new maplibregl.Popup({ maxWidth: "280px" })
     .setLngLat([espai.lon, espai.lat])
-    .setHTML(fitxaHTML(espai))
+    .setHTML(fitxaHTML(aGeoJSON([espai]).features[0].properties))
     .addTo(mapa);
   document.getElementById("mapa").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ---------- Vista 3D ---------- */
+
+/**
+ * Activa o desactiva la vista 3D: inclina el mapa i hi afegeix els edificis amb la seva alçada
+ * (capa «building» de les dades d'OpenStreetMap que fa servir el fons d'OpenFreeMap).
+ */
+function canviaVista3D() {
+  const boto = document.getElementById("boto-3d");
+  const activa = boto.getAttribute("aria-pressed") !== "true";
+  boto.setAttribute("aria-pressed", String(activa));
+  if (!mapa) return;
+
+  if (activa && !mapa.getLayer("edificis-3d")) {
+    mapa.addLayer({
+      id: "edificis-3d",
+      type: "fill-extrusion",
+      source: "openmaptiles",
+      "source-layer": "building",
+      minzoom: 13,
+      paint: {
+        "fill-extrusion-color": "#d8ddd9",
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 10],
+        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 0.75
+      }
+    }, "espais"); // per sota dels punts
+  }
+  if (mapa.getLayer("edificis-3d")) {
+    mapa.setLayoutProperty("edificis-3d", "visibility", activa ? "visible" : "none");
+  }
+  mapa.easeTo({
+    pitch: activa ? 60 : 0,
+    bearing: activa ? -20 : 0,
+    zoom: activa ? Math.max(mapa.getZoom(), 15) : mapa.getZoom()
+  });
+}
+
+/* ---------- Mode onada de calor ---------- */
+
+function canviaModeCalor() {
+  modeCalor = !modeCalor;
+  document.getElementById("boto-calor").setAttribute("aria-pressed", String(modeCalor));
+  document.getElementById("avis-calor").hidden = !modeCalor;
+  // En mode calor els filtres de tipus i «obert» els decideix el mode.
+  document.querySelectorAll('input[name="tipus"], #obert-ara').forEach((casella) => {
+    casella.disabled = modeCalor;
+  });
+  document.getElementById("avis-calor-estat").textContent = modeCalor && !origen
+    ? "Indica on ets (ubicació o barri) per veure primer els refugis més propers."
+    : "";
+  actualitza();
 }
 
 /* ---------- Actualització general ---------- */
@@ -231,12 +314,21 @@ function actualitza() {
 /** Desa el punt d'origen, el marca al mapa i reordena la llista. */
 function estableixOrigen(lat, lon, text) {
   origen = { lat, lon, text };
+  document.getElementById("avis-calor-estat").textContent = "";
   if (mapa) {
     if (marcadorOrigen) marcadorOrigen.remove();
     marcadorOrigen = new maplibregl.Marker({ color: "#1d2a22" }).setLngLat([lon, lat]).addTo(mapa);
     mapa.flyTo({ center: [lon, lat], zoom: 14.5 });
   }
   actualitza();
+}
+
+/** Afegeix la preposició «de» ben contreta: «el Raval» → «del Raval», «la Sagrera» → «de la Sagrera». */
+function ambDe(nom) {
+  if (nom.startsWith("el ")) return `del ${nom.slice(3)}`;
+  if (nom.startsWith("els ")) return `dels ${nom.slice(4)}`;
+  if (nom.startsWith("l'") || nom.startsWith("la ") || nom.startsWith("les ")) return `de ${nom}`;
+  return "aeiouàèéíòóú".includes(nom[0].toLowerCase()) ? `d'${nom}` : `de ${nom}`;
 }
 
 /* ---------- Esdeveniments ---------- */
@@ -276,7 +368,7 @@ document.getElementById("barri").addEventListener("change", (event) => {
     return;
   }
   const centre = centresBarris[barri];
-  estableixOrigen(centre.lat, centre.lon, `al centre de ${barri}`);
+  estableixOrigen(centre.lat, centre.lon, `al centre ${ambDe(barri)}`);
 });
 
 document.querySelectorAll('input[name="tipus"]').forEach((casella) => {
@@ -284,6 +376,14 @@ document.querySelectorAll('input[name="tipus"]').forEach((casella) => {
 });
 document.getElementById("districte").addEventListener("change", actualitza);
 document.getElementById("cerca").addEventListener("input", actualitza);
+document.getElementById("obert-ara").addEventListener("change", actualitza);
+document.getElementById("moment").addEventListener("change", actualitza);
+document.getElementById("boto-ara").addEventListener("click", () => {
+  document.getElementById("moment").value = "";
+  actualitza();
+});
+document.getElementById("boto-calor").addEventListener("click", canviaModeCalor);
+document.getElementById("boto-3d").addEventListener("click", canviaVista3D);
 document.getElementById("filtres").addEventListener("submit", (event) => event.preventDefault());
 
 /* ---------- Inici ---------- */
@@ -292,3 +392,8 @@ ompleDistrictes();
 ompleBarris();
 inicialitzaMapa();
 actualitza();
+
+// Si es consulta «ara», els estats d'obert/tancat es refresquen cada minut.
+setInterval(() => {
+  if (document.getElementById("moment").value === "") actualitza();
+}, 60000);

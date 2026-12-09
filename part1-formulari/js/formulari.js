@@ -1,7 +1,7 @@
 /*
   Part 1 · Formulari d'avisos d'onada de calor (Verd a prop)
 
-  Estat (lliurament 2):
+  Estat (lliurament final): complet i provat.
   - FET: nom (majúscules), rang d'edat, codi postal i correu, validats
     mentre s'escriu, en sortir del camp i en enviar.
   - FET: no es pot passar a un camp si un d'anterior és incorrecte.
