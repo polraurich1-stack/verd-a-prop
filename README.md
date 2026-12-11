@@ -16,10 +16,10 @@ perquè la ciutadania trobi el més proper a casa seva.
 ## Enllaços
 
 - **Repositori GitHub:** https://github.com/polraurich1-stack/verd-a-prop
-- **Web publicada (GitHub Pages):**
-  - Part 1 · Formulari: https://polraurich1-stack.github.io/verd-a-prop/part1-formulari/
-  - Part 2 · Accidents: https://polraurich1-stack.github.io/verd-a-prop/part2-accidents/
-  - Part 4 · Web Verd a prop: https://polraurich1-stack.github.io/verd-a-prop/part4-web/
+- **Web publicada (Vercel, es redesplega a cada push a `main`):**
+  - Part 1 · Formulari: https://verd-a-prop.vercel.app/part1-formulari/
+  - Part 2 · Accidents: https://verd-a-prop.vercel.app/part2-accidents/
+  - Part 4 · Web Verd a prop: https://verd-a-prop.vercel.app/part4-web/
 - **Web WordPress.com (Part 3):** https://verdaprop.wordpress.com/ (vegeu [part3-wordpress/README.md](part3-wordpress/README.md))
 - **Memòria del projecte (PDF):** [documents/Memoria_Verd_a_prop.pdf](documents/Memoria_Verd_a_prop.pdf)
 

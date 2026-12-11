@@ -51,9 +51,9 @@ Programació d'Aplicacions a Internet · Grau de Gestió de Ciutats Intel·ligen
   <tr><th style="width:32%">Què</th><th>Enllaç</th></tr>
   <tr><td>Repositori GitHub (codi definitiu)</td><td><a href="https://github.com/polraurich1-stack/verd-a-prop">github.com/polraurich1-stack/verd-a-prop</a></td></tr>
   <tr><td>Lloc WordPress.com (Part 3)</td><td><a href="https://verdaprop.wordpress.com/">verdaprop.wordpress.com</a></td></tr>
-  <tr><td>Part 1 · Formulari</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part1-formulari/">polraurich1-stack.github.io/verd-a-prop/part1-formulari/</a></td></tr>
-  <tr><td>Part 2 · Accidents</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part2-accidents/">polraurich1-stack.github.io/verd-a-prop/part2-accidents/</a></td></tr>
-  <tr><td>Part 4 · Web Verd a prop</td><td><a href="https://polraurich1-stack.github.io/verd-a-prop/part4-web/">polraurich1-stack.github.io/verd-a-prop/part4-web/</a></td></tr>
+  <tr><td>Part 1 · Formulari</td><td><a href="https://verd-a-prop.vercel.app/part1-formulari/">verd-a-prop.vercel.app/part1-formulari/</a></td></tr>
+  <tr><td>Part 2 · Accidents</td><td><a href="https://verd-a-prop.vercel.app/part2-accidents/">verd-a-prop.vercel.app/part2-accidents/</a></td></tr>
+  <tr><td>Part 4 · Web Verd a prop</td><td><a href="https://verd-a-prop.vercel.app/part4-web/">verd-a-prop.vercel.app/part4-web/</a></td></tr>
 </table>
 
 <h2>1. Presentació</h2>
@@ -123,6 +123,7 @@ mateix recurs (recompte per districte i per hora) i un CSV de prova carregat a l
 <div class="dues">
   <figure><img src="captures/part4-mapa-calor.jpg" alt="Pàgina Mapa i cercador amb el mode onada de calor activat"><figcaption>Part 4 · Filtres i llista en mode «onada de calor» (refugis oberts a prop del Raval un dia de juliol).</figcaption></figure>
 </div>
+<figure><img src="captures/part4-mapa-3d.jpg" alt="Mapa amb la vista 3D activada a Ciutat Vella"><figcaption>Part 4 · Mapa amb la vista 3D activada, publicat a verd-a-prop.vercel.app.</figcaption></figure>
 
 <h2 class="salt">3. Dificultats i com les hem resolt</h2>
 <table>
@@ -149,7 +150,7 @@ mateix recurs (recompte per districte i per hora) i un CSV de prova carregat a l
   <tr><td>Interactivitat</td><td>No es pot afegir JavaScript ni connectors: no hi ha mapa interactiu, ni cercador per proximitat, ni filtres d'horari.</td><td>Mapa, geolocalització, càlcul de distàncies, filtres, mode onada de calor, vista 3D i gràfics generats amb JavaScript.</td></tr>
   <tr><td>Dades obertes</td><td>S'han d'escriure a mà com a pàgines o entrades: hem fet 3 fitxes.</td><td>Es carreguen els 865 espais reals d'una vegada i s'actualitzen tornant a executar l'script.</td></tr>
   <tr><td>Gestió del contingut</td><td>Molt còmoda: qualsevol persona pot afegir entrades, imatges i categories sense tocar codi.</td><td>Cal editar els fitxers i saber programar per canviar textos o afegir seccions.</td></tr>
-  <tr><td>Allotjament i cost</td><td>Inclòs i gratuït, però amb subdomini de wordpress.com i bàner publicitari.</td><td>Gratuït a GitHub Pages, amb l'historial del codi a Git. Sense publicitat.</td></tr>
+  <tr><td>Allotjament i cost</td><td>Inclòs i gratuït, però amb subdomini de wordpress.com i bàner publicitari.</td><td>Gratuït a Vercel, connectat al repositori: cada canvi pujat a GitHub es publica sol. Sense publicitat.</td></tr>
   <tr><td>Accessibilitat i SEO</td><td>El tema ja aporta una estructura correcta; nosaltres hem afegit textos alternatius a les imatges.</td><td>En som responsables: etiquetes semàntiques, <code>aria-live</code>, textos alternatius, navegació amb teclat i contrast.</td></tr>
   <tr><td>Manteniment</td><td>WordPress.com s'encarrega de les actualitzacions i la seguretat.</td><td>Sense servidor ni base de dades hi ha poc manteniment, però les biblioteques externes (MapLibre) i les dades s'han d'anar revisant.</td></tr>
 </table>
