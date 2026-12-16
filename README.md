@@ -22,6 +22,7 @@ perquè la ciutadania trobi el més proper a casa seva.
   - Part 4 · Web Verd a prop: https://verd-a-prop.vercel.app/part4-web/
 - **Web WordPress.com (Part 3):** https://verdaprop.wordpress.com/ (vegeu [part3-wordpress/README.md](part3-wordpress/README.md))
 - **Memòria del projecte (PDF):** [documents/Memoria_Verd_a_prop.pdf](documents/Memoria_Verd_a_prop.pdf)
+- **Defensa:** [presentació](documents/defensa/Presentacio_defensa.pdf) · [guia de la defensa](documents/defensa/Guia_defensa.pdf) · [com funciona cada part](documents/defensa/Com_funciona_cada_part.pdf) · [guia ampliada (castellà)](documents/defensa/Guia_defensa_ES.pdf)
 
 ## Estructura del repositori
 
@@ -29,6 +30,7 @@ perquè la ciutadania trobi el més proper a casa seva.
 verd-a-prop/
 ├── README.md
 ├── documents/          Lliurament 1 i memòria final (PDF i font HTML), captures
+│   └── defensa/        Presentació i guies per a la defensa (PDF)
 ├── part1-formulari/    Part 1 · Formulari d'avisos d'onada de calor
 │   ├── index.html
 │   ├── css/formulari.css
